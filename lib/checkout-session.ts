@@ -35,6 +35,7 @@ export async function createAllowedCheckoutSession(
     mode: plan.mode,
     payment_method_types: ["card"],
     line_items: [{ price: plan.priceId!, quantity: 1 }],
+    allow_promotion_codes: true,
     ...(userId && { client_reference_id: userId }),
     ...(plan.mode === "payment" && { customer_creation: "always" }),
     success_url: `${input.baseUrl}/success`,
